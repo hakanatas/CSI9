@@ -1,0 +1,2766 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSI: Okul Vakası</title>
+
+<style>
+:root{
+ --bg:#060809;
+ --panel:#111719;
+ --yellow:#f1c232;
+ --green:#6fdb87;
+ --red:#d95449;
+ --text:#eee;
+ --muted:#8d989c;
+ --line:#374146;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;
+ min-height:100%;
+ overflow-x:hidden;
+ overflow-y:auto;
+ scroll-behavior:smooth;
+}
+
+body{
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ background:
+  radial-gradient(circle at 25% 0,#22292c,#080b0c 45%),
+  #050708;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:50;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding:12px 18px;
+ background:#060809f4;
+ border-bottom:2px solid var(--yellow);
+}
+
+.logo{
+ color:var(--yellow);
+ font-size:22px;
+ font-weight:900;
+}
+
+.logo small{
+ display:block;
+ color:#8a9498;
+ font-size:9px;
+ letter-spacing:3px;
+}
+
+.stats{
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap;
+ justify-content:flex-end;
+}
+
+.stat{
+ min-width:72px;
+ padding:6px 9px;
+ background:#111719;
+ border:1px solid var(--line);
+ font-size:9px;
+}
+
+.stat strong{
+ display:block;
+ margin-top:2px;
+ color:var(--yellow);
+ font-size:16px;
+}
+
+.btn{
+ padding:9px 12px;
+ color:white;
+ background:#171e21;
+ border:1px solid #485458;
+ border-radius:4px;
+}
+
+.btn:hover{border-color:var(--yellow)}
+
+.btn.primary{
+ color:#111;
+ font-weight:900;
+ background:var(--yellow);
+ border-color:#ffe27b;
+}
+
+.btn.danger{
+ color:#ffaaa3;
+ border-color:#743832;
+}
+
+.shell{
+ width:min(1550px,97%);
+ margin:12px auto 35px;
+}
+
+.progress{
+ display:grid;
+ grid-template-columns:repeat(20,1fr);
+ gap:3px;
+ margin-bottom:10px;
+}
+
+.progress div{
+ height:31px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#606a6e;
+ background:#0d1113;
+ border:1px solid #293135;
+ font-size:10px;
+}
+
+.progress .active{
+ color:#111;
+ font-weight:bold;
+ background:var(--yellow);
+}
+
+.progress .done{
+ color:#7bdb8e;
+ border-color:#3b7148;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:235px minmax(0,1fr) 290px;
+ gap:10px;
+ align-items:start;
+}
+
+.panel{
+ background:linear-gradient(145deg,#141a1d,#090d0f);
+ border:1px solid var(--line);
+ box-shadow:0 12px 40px #0007;
+}
+
+.side{padding:13px}
+
+h1,h2,h3{margin-top:0}
+h2{color:var(--yellow)}
+.muted{color:var(--muted)}
+
+.chapterList button{
+ width:100%;
+ padding:6px;
+ text-align:left;
+ color:#828d91;
+ background:transparent;
+ border:0;
+ border-left:3px solid transparent;
+}
+
+.chapterList button.current{
+ color:var(--yellow);
+ font-weight:bold;
+ background:#29230e;
+ border-color:var(--yellow);
+}
+
+.chapterList button.done{color:#76d287}
+
+.evidenceList{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:4px;
+}
+
+.evidence{
+ min-height:48px;
+ padding:6px;
+ font-size:9px;
+ background:#090d0f;
+ border:1px solid #394347;
+}
+
+.evidence strong{
+ display:block;
+ color:var(--yellow);
+}
+
+.evidence.active{
+ background:#29230e;
+ border-color:var(--yellow);
+}
+
+.main{
+ padding:17px;
+ min-width:0;
+}
+
+.chapterHeader{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.chapterNum{
+ color:#7d888c;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+/* FOTOĞRAF KESİLMEZ */
+
+.scene{
+ position:relative;
+ width:100%;
+ margin:14px 0;
+ background:#050708;
+ border:1px solid #394246;
+}
+
+.scene img{
+ width:100%;
+ height:auto;
+ max-height:68vh;
+ display:block;
+ margin:auto;
+ object-fit:contain;
+ object-position:center top;
+}
+
+.sceneTools{
+ position:absolute;
+ z-index:5;
+ right:10px;
+ top:10px;
+}
+
+.sceneTools button{
+ padding:8px 10px;
+ color:white;
+ background:#050708e8;
+ border:1px solid var(--yellow);
+}
+
+.sceneLabel{
+ position:absolute;
+ left:10px;
+ bottom:10px;
+ padding:7px 10px;
+ text-align:left;
+ background:#050708e8;
+ border-left:4px solid var(--yellow);
+}
+
+.answerBox{
+ padding:14px;
+ margin-top:15px;
+ background:#090d0f;
+ border-left:4px solid var(--yellow);
+}
+
+.answerLine{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+}
+
+input,select{
+ padding:10px;
+ color:#fff;
+ background:#050708;
+ border:1px solid #515c60;
+}
+
+input{text-transform:uppercase}
+
+.answerLine input{
+ min-width:220px;
+ flex:1;
+}
+
+.feedback{
+ display:none;
+ margin-top:10px;
+ padding:10px;
+}
+
+.feedback.good{
+ display:block;
+ color:#9ae7a8;
+ background:#102318;
+ border:1px solid #39784b;
+}
+
+.feedback.bad{
+ display:block;
+ color:#ffaaa2;
+ background:#28110f;
+ border:1px solid #743832;
+}
+
+.taskBox{
+ padding:13px;
+ margin-bottom:9px;
+ background:#090d0f;
+ border:1px solid #414b4f;
+}
+
+.taskBox h3{
+ color:var(--yellow);
+ padding-bottom:7px;
+ border-bottom:1px solid #55491b;
+}
+
+.inventory{
+ display:flex;
+ flex-wrap:wrap;
+ gap:4px;
+}
+
+.inv{
+ padding:6px 7px;
+ color:#dec75e;
+ font-size:9px;
+ background:#24200d;
+ border:1px solid #55491c;
+}
+
+.clueCode{
+ margin-top:8px;
+ padding:8px;
+ color:var(--yellow);
+ background:#191607;
+ border:1px dashed #74611d;
+}
+
+/* BÖLÜM 11 SINIFLANDIRMA */
+
+.classifyGrid{
+ display:grid;
+ gap:7px;
+ margin:12px 0;
+}
+
+.classifyRow{
+ display:grid;
+ grid-template-columns:minmax(170px,1fr) minmax(190px,1fr);
+ gap:8px;
+ align-items:center;
+ padding:8px;
+ background:#101618;
+ border:1px solid #394347;
+}
+
+.classifyRow strong{color:var(--yellow)}
+
+.classifyScore{
+ margin:10px 0;
+ padding:12px;
+ font-size:18px;
+ background:#111719;
+ border:1px solid #465156;
+}
+
+/* LABİRENT */
+
+.maze{
+ display:grid;
+ grid-template-columns:repeat(5,52px);
+ gap:3px;
+ width:max-content;
+ padding:7px;
+ background:#050708;
+}
+
+.cell{
+ width:52px;
+ height:52px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#080a0b;
+}
+
+.cell.path{background:#22292c}
+.cell.player{background:var(--yellow);color:#111}
+.cell.goal{border:2px solid var(--green);color:#8ce69b}
+
+.mazeControls{
+ display:grid;
+ grid-template-columns:repeat(3,50px);
+ gap:4px;
+ width:max-content;
+ margin-top:8px;
+}
+
+/* SEMBOL */
+
+.keypad{
+ display:grid;
+ grid-template-columns:repeat(3,60px);
+ gap:5px;
+ width:max-content;
+}
+
+.keypad button{
+ height:50px;
+ color:white;
+ background:#161d20;
+ border:1px solid #4a5558;
+}
+
+.display{
+ margin:11px 0;
+ padding:12px;
+ color:#63df80;
+ background:#020605;
+ border:1px solid #31583a;
+ font-family:monospace;
+ font-size:22px;
+ letter-spacing:5px;
+}
+
+/* KOORDİNAT */
+
+.coord{border-collapse:collapse}
+
+.coord td,.coord th{
+ width:46px;
+ height:42px;
+ text-align:center;
+ border:1px solid #454f53;
+}
+
+.coord th{
+ color:var(--yellow);
+ background:#141a1d;
+}
+
+.coord td{cursor:pointer}
+
+.coord td.selected{
+ color:var(--yellow);
+ background:#29330e;
+}
+
+/* PERSONEL */
+
+.people{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:7px;
+}
+
+.person{
+ padding:11px;
+ text-align:left;
+ color:#ddd;
+ background:#111719;
+ border:1px solid #404a4e;
+}
+
+.person:hover{border-color:var(--yellow)}
+
+.vaultGrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.vaultGrid input{width:100%}
+
+/* MODAL */
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#000e;
+}
+
+.modalCard{
+ width:min(1000px,96vw);
+ max-height:92vh;
+ overflow:auto;
+ padding:22px;
+ background:#111719;
+ border:1px solid #687377;
+}
+
+.imageViewer{
+ width:100%;
+ max-height:78vh;
+ object-fit:contain;
+ background:#000;
+}
+
+.foundEvidence{
+ display:grid;
+ grid-template-columns:minmax(0,1.3fr) minmax(220px,.8fr);
+ gap:18px;
+}
+
+.foundEvidence img{
+ width:100%;
+ max-height:68vh;
+ object-fit:contain;
+ border:2px solid var(--yellow);
+}
+
+/* BAŞLANGIÇ */
+
+.landing{
+ min-height:80vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.cover{
+ width:min(820px,100%);
+ padding:35px;
+ background:#101411;
+ border:1px solid #62521a;
+}
+
+.cover h1{
+ color:var(--yellow);
+ font-size:clamp(42px,8vw,78px);
+ line-height:.87;
+}
+
+.startGrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin:20px 0;
+}
+
+.startGrid input{width:100%}
+
+/* ÖĞRETMEN */
+
+.teacherTabs{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-bottom:15px;
+ padding-bottom:12px;
+ border-bottom:1px solid #3b464a;
+}
+
+.teacherTabs button{
+ padding:9px 12px;
+ color:#bbb;
+ background:#0c1113;
+ border:1px solid #3e494d;
+}
+
+.teacherTabs button.active{
+ color:#111;
+ font-weight:bold;
+ background:var(--yellow);
+}
+
+.teacherStats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+
+.teacherStat{
+ padding:12px;
+ text-align:center;
+ background:#090d0f;
+ border:1px solid #3c474b;
+}
+
+.teacherStat span{
+ display:block;
+ color:#8e999d;
+ font-size:10px;
+}
+
+.teacherStat strong{
+ display:block;
+ margin-top:5px;
+ color:var(--yellow);
+ font-size:20px;
+}
+
+.teacherCodes{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:7px;
+ margin:12px 0;
+}
+
+.teacherCode{
+ padding:10px;
+ background:#191607;
+ border:1px dashed #75621e;
+}
+
+.teacherCode span{
+ display:block;
+ color:#9c966f;
+ font-size:9px;
+}
+
+.teacherCode strong{
+ color:var(--yellow);
+ font-size:17px;
+}
+
+.teacherAnswerTable{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+}
+
+.teacherAnswerTable th,
+.teacherAnswerTable td{
+ padding:8px;
+ text-align:left;
+ vertical-align:top;
+ border:1px solid #394347;
+}
+
+.teacherAnswerTable th{
+ color:#111;
+ background:var(--yellow);
+}
+
+.teacherChapterGrid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:6px;
+}
+
+.teacherChapterCard{
+ padding:10px;
+ background:#0a0e10;
+ border:1px solid #3e494d;
+}
+
+.teacherChapterCard.current{
+ border-color:var(--yellow);
+ background:#29230e;
+}
+
+.teacherChapterCard.done{
+ border-color:#3f754a;
+}
+
+.teacherActions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:5px;
+ margin-top:8px;
+}
+
+.teacherGuide{
+ padding:14px;
+ margin-bottom:10px;
+ background:#090d0f;
+ border-left:4px solid var(--yellow);
+}
+
+.teacherGuide h3{color:var(--yellow)}
+
+.teacherSolution{
+ padding:12px;
+ margin:10px 0;
+ color:#b6f2c1;
+ background:#102318;
+ border:1px solid #39754a;
+}
+
+@media(max-width:1050px){
+ .layout{grid-template-columns:215px 1fr}
+ .right{grid-column:1/-1}
+}
+
+@media(max-width:800px){
+ .teacherStats,.teacherCodes{grid-template-columns:1fr 1fr}
+ .teacherChapterGrid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:700px){
+ header{display:block}
+ .stats{margin-top:9px}
+ .layout{grid-template-columns:1fr}
+ .progress{grid-template-columns:repeat(10,1fr)}
+ .startGrid,.vaultGrid,.foundEvidence{grid-template-columns:1fr}
+ .classifyRow{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header id="header" class="hidden">
+ <div class="logo">
+  CSI: KAÇIŞ DOSYASI
+  <small>OKUL VAKASI</small>
+ </div>
+
+ <div class="stats">
+  <div class="stat">SÜRE<strong id="timer">60:00</strong></div>
+  <div class="stat">PUAN<strong id="score">2000</strong></div>
+  <div class="stat">İPUCU<strong id="hintCount">8</strong></div>
+  <div class="stat">HATA<strong id="errorCount">0</strong></div>
+  <div class="stat">TAKIM<strong id="teamLabel">—</strong></div>
+  <button class="btn" onclick="teacherLogin()">⚙ Öğretmen</button>
+ </div>
+</header>
+
+<div class="shell">
+ <div id="progress" class="progress hidden"></div>
+ <div id="app"></div>
+</div>
+
+<div id="modal" class="modal hidden">
+ <div id="modalCard" class="modalCard"></div>
+</div>
+
+<script>
+const TEACHER_CODE="CSI47";
+
+const EVIDENCE=[
+ ["E01","Duran Saat"],
+ ["E02","Kahve Bardağı"],
+ ["E03","Eldiven Lifi"],
+ ["E04","Şifreli Not"],
+ ["E05","Ayakkabı İzi"],
+ ["E06","Erişim Kartı"],
+ ["E07","USB Bellek"],
+ ["E08","Kimyasal Reaktif"],
+ ["E09","Güvenlik Kamerası"],
+ ["E10","Metal Anahtar"]
+];
+
+const chapters=[
+{
+ n:1,title:"Olay Yeri",
+ image:"assets/bolum01_olay_yeri.jpg",
+ evidence:null,
+ story:"Olay yerindeki fiziksel ve dijital bulguları dikkatlice incele.",
+ question:"Soruşturmada toplanıp kayıt altına alınan bu tür nesne ve izlerin ortak adını yaz.",
+ answers:["DELİL"],
+ hints:[
+  "Tek bir nesneye değil, olay yerinde toplanan bulguların tümüne odaklan.",
+  "Kriminal incelemede olay yerinden toplanan nesne ve izlere verilen genel terimi düşün."
+ ]
+},
+{
+ n:2,title:"Saat",
+ image:"assets/bolum02_saat.jpg",
+ evidence:"E01",
+ story:"Olay yerindeki analog saat olağan dışı bir anda durmuş.",
+ question:"Saatin gösterdiği zamanı HHMM biçiminde dört haneli kayıt koduna dönüştür.",
+ answers:["2317"],
+ hints:[
+  "Akrep ve yelkovanı ayrı ayrı oku.",
+  "Saat ile dakikayı iki nokta kullanmadan yan yana yaz."
+ ]
+},
+{
+ n:3,title:"Bardak",
+ image:"assets/bolum03_bardak.jpg",
+ evidence:"E02",
+ story:"Bardaktaki yüzey izi üç referans kartıyla karşılaştırılıyor.",
+ question:"Çizgi akışı ve merkez desenini karşılaştır. En yakın referans kartının harfini yaz.",
+ answers:["B"],
+ hints:[
+  "Merkezdeki kıvrımların yönünü karşılaştır.",
+  "A, B ve C kartlarının çekirdek desenlerine tek tek bak."
+ ]
+},
+{
+ n:4,title:"Şifreli Not",
+ image:"assets/bolum04_sifreli_not.jpg",
+ evidence:"E04",
+ story:"Yırtılmış nottaki işaretler belirli bir kurala göre tekrar ediyor.",
+ question:"Notun kullandığı düzeni çöz ve saklanan kriminal kelimeyi yaz.",
+ answers:["KANIT"],
+ hints:[
+  "Tek tek sembollerden çok tekrar eden düzene bak.",
+  "Aynı sembol her geçtiğinde aynı harfi temsil ediyor."
+ ]
+},
+{
+ n:5,title:"Ayakkabı İzi",
+ image:"assets/bolum05_ayakkabi.jpg",
+ evidence:"E05",
+ story:"Okul krokisinde Müdür Odası, Bahçe, Kantin, Yemekhane, Laboratuvar, Bilgisayar Odası ve ortak geçiş alanları gösteriliyor.",
+ question:"Kroki üzerindeki ayakkabı izlerini başlangıçtan sona takip et. İzlerin vardığı alanın adını yaz.",
+ answers:["KORİDOR"],
+ hints:[
+  "İzlerin uçlarının hangi yöne baktığına dikkat et.",
+  "Ayakkabı izlerini tek tek takip ederek son izin bulunduğu alanı belirle."
+ ]
+},
+{
+ n:6,title:"Lif",
+ image:"assets/bolum06_lif.jpg",
+ evidence:"E03",
+ story:"Olay yerinden alınan lif örneği üç referans numunesiyle karşılaştırılıyor.",
+ question:"Renk, kalınlık, yüzey yapısı ve parlaklığı birlikte değerlendir. Eşleşen numuneyi yaz.",
+ answers:["C","NUMUNE C"],
+ hints:[
+  "Renk tek başına yeterli değil.",
+  "Hem ton hem iplik yapısı aynı olan numuneyi bul."
+ ]
+},
+{
+ n:7,title:"Kart",
+ image:"assets/bolum07_kart.jpg",
+ evidence:"E06",
+ story:"Erişim kartındaki parçalı bilgiler kayıt tablosuyla karşılaştırılıyor.",
+ question:"Karttaki sayı ve harf parçalarını eşleştirerek kısa erişim kodunu oluştur.",
+ answers:["42C"],
+ hints:[
+  "Sayısal ve harf bölümünü birlikte düşün.",
+  "Aynı karta ait tekrar eden kısa kodu bul."
+ ]
+},
+{
+ n:8,title:"USB",
+ image:"assets/bolum08_usb.jpg",
+ evidence:"E07",
+ story:"USB bellekte farklı türlerde dosyalar bulunuyor.",
+ question:"Olayla ilişkili ses dosyasının tam adını yaz.",
+ answers:["SES_KAYDI.WAV","SES KAYDI.WAV","SES_KAYDI"],
+ hints:[
+  "Dosya uzantılarına bak.",
+  "WAV biçimindeki kayıtla olay zamanını karşılaştır."
+ ]
+},
+{
+ n:9,title:"Reaktif",
+ image:"assets/bolum09_reaktif.jpg",
+ evidence:"E08",
+ story:"Üç referans örneği aynı inceleme ışığı altında farklı tepkiler veriyor.",
+ question:"Olay yeri bulgusuyla uyumlu reaksiyonu veren numuneyi yaz.",
+ answers:["B","NUMUNE B"],
+ hints:[
+  "Üç örneğin verdiği tepkileri karşılaştır.",
+  "En belirgin mavi ışımayı veren örneğe bak."
+ ]
+},
+{
+ n:10,title:"CCTV",
+ image:"assets/bolum10_cctv.jpg",
+ evidence:"E09",
+ story:"Dört kamera farklı konum ve zamanları gösteriyor.",
+ question:"Olay zamanı ile arşiv konumuna aynı anda uyan kamera kaydının adını yaz.",
+ answers:["KAMERA 02","KAMERA02","CAM02","CAM 02"],
+ hints:[
+  "Bölüm 2'deki zamanı hatırla.",
+  "23:17 civarında arşiv koridorunu gösteren kaydı bul."
+ ]
+},
+{
+ n:11,title:"Delil Sınıflandırma",
+ image:"assets/bolum11_delil_zinciri.jpg",
+ evidence:null,
+ special:"classify",
+ story:"Toplanan kanıtları türlerine göre ayır. En az 7 doğru eşleştirme bölümü geçmek için yeterlidir.",
+ hints:[
+  "Bir nesnenin fiziksel olmasıyla içindeki bilginin dijital olması aynı şey değildir.",
+  "USB ve kamera kayıtlarını dijital; reaktifi kimyasal kanıt olarak düşün."
+ ]
+},
+{
+ n:12,title:"Arşiv",
+ image:"assets/bolum12_arsiv.jpg",
+ evidence:null,
+ special:"maze",
+ story:"Arşiv krokisindeki geçilebilir yolları takip ederek hedef dosyaya ulaş.",
+ hints:[
+  "Her raf geçilebilir değildir.",
+  "C bölümündeki hedefe ulaşan açık koridoru izle."
+ ]
+},
+{
+ n:13,title:"Sembol",
+ image:"assets/bolum13_sembol.jpg",
+ evidence:null,
+ special:"symbol",
+ story:"Sembollerin sayısal değerlerini denklemlerden çıkar.",
+ hints:[
+  "İlk denklemden üçgenin değerini bul.",
+  "Kod sırası kare → üçgen → daire."
+ ]
+},
+{
+ n:14,title:"Koordinat",
+ image:"assets/bolum14_koordinat.jpg",
+ evidence:null,
+ special:"coord",
+ story:"Koordinatları belirtilen sırayla okuyarak gizli kelimeyi çıkar.",
+ hints:[
+  "Önce sütun harfi, sonra satır numarası.",
+  "B2 → D4 → A5 → E1 → C3 sırasını bozma."
+ ]
+},
+{
+ n:15,title:"Terminal",
+ image:"assets/bolum15_terminal.jpg",
+ evidence:null,
+ special:"terminal",
+ story:"Terminaldeki metin Türk alfabesine göre kaydırılmış.",
+ hints:[
+  "Bölüm 13'teki sembol kodunu hatırla.",
+  "Kaydırma miktarı 254 kodunun ortasındaki rakamdır."
+ ]
+},
+{
+ n:16,title:"Personel",
+ image:"assets/bolum16_personel.jpg",
+ evidence:null,
+ special:"people",
+ story:"Personel kayıtlarını daha önce topladığın zaman, konum, kart rengi ve arşiv dosya koduyla çapraz karşılaştır.",
+ hints:[
+  "Arşivde bulduğun dosya kodunu unutma.",
+  "23:17 + Arşiv + Mavi + C-127 bilgilerini aynı kişide ara."
+ ]
+},
+{
+ n:17,title:"Gizli Mesaj",
+ image:"assets/bolum17_gizli_mesaj.jpg",
+ evidence:null,
+ special:"acrostic",
+ story:"Not normal görünse de satırların düzeninde gizli bir kelime bulunuyor.",
+ hints:[
+  "Satırların aynı konumundaki harfleri incele.",
+  "Her satırın ilk harfini yukarıdan aşağı oku."
+ ]
+},
+{
+ n:18,title:"Morse",
+ image:"assets/bolum18_morse.jpg",
+ evidence:null,
+ special:"morse",
+ story:"Ses kaydındaki kısa ve uzun sinyaller bir mesaj oluşturuyor.",
+ hints:[
+  "Kısa ve uzun sesleri ayır.",
+  "Kısa = nokta, uzun = çizgi."
+ ]
+},
+{
+ n:19,title:"Kanıt Panosu",
+ image:"assets/bolum19_kanit_panosu.jpg",
+ evidence:null,
+ special:"board",
+ story:"Panodaki ilişkileri incele ve bardak ile kimliklendirme arasında köprü kuran adli bulguyu belirle.",
+ hints:[
+  "Bardağın yüzeyine dön.",
+  "Kimliklendirmede kullanılan çizgisel biyometrik izi düşün."
+ ]
+},
+{
+ n:20,title:"Final Kasa",
+ image:"assets/bolum20_final_kasa.jpg",
+ evidence:null,
+ special:"vault",
+ story:"Önceki bölümlerde elde ettiğin dört doğrulama kodunu kullan.",
+ hints:[
+  "Kodlar farklı bölümlerden geliyor.",
+  "Sembol 13, zaman 2, doğrulama 11 ve anahtar 10. bölümden."
+ ]
+}
+];
+
+function initialState(){
+ return{
+  started:false,
+  finished:false,
+  team:"",
+  members:[],
+  chapter:1,
+  unlocked:1,
+  score:2000,
+  hints:8,
+  errors:0,
+  seconds:3600,
+  paused:false,
+  completed:{},
+  inventory:[],
+  hintLevels:{},
+  clues:{
+   timeCode:null,
+   keyCode:null,
+   classificationCode:null,
+   archiveCode:null,
+   symbolCode:null
+  }
+ };
+}
+
+let state=initialState();
+let timerHandle=null;
+
+function norm(v){
+ return String(v)
+  .trim()
+  .toLocaleUpperCase("tr-TR")
+  .replace(/\s+/g," ");
+}
+
+function save(){
+ localStorage.setItem("CSI_OKUL_FINAL_V6",JSON.stringify(state));
+}
+
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem("CSI_OKUL_FINAL_V6"));
+  if(!x)return false;
+
+  state={
+   ...initialState(),
+   ...x,
+   clues:{...initialState().clues,...(x.clues||{})},
+   hintLevels:{...(x.hintLevels||{})}
+  };
+
+  return true;
+ }catch(e){
+  return false;
+ }
+}
+
+function openModal(html){
+ document.getElementById("modalCard").innerHTML=html;
+ document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.add("hidden");
+}
+
+function viewImage(src,title){
+ openModal(`
+  <h2>${title}</h2>
+  <img class="imageViewer" src="${src}" alt="${title}">
+  <br><br>
+  <button class="btn primary" onclick="closeModal()">OYUNA DÖN</button>
+ `);
+}
+
+function startTimer(){
+ clearInterval(timerHandle);
+
+ timerHandle=setInterval(()=>{
+  if(!state.started||state.finished||state.paused)return;
+
+  if(state.seconds>0){
+   state.seconds--;
+   if(state.seconds%10===0)save();
+   updateHeader();
+  }
+ },1000);
+}
+
+function updateHeader(){
+ const m=Math.floor(state.seconds/60);
+ const s=state.seconds%60;
+
+ document.getElementById("timer").textContent=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+ document.getElementById("score").textContent=state.score;
+ document.getElementById("hintCount").textContent=state.hints;
+ document.getElementById("errorCount").textContent=state.errors;
+ document.getElementById("teamLabel").textContent=state.team||"—";
+
+ renderProgress();
+}
+
+function renderProgress(){
+ const box=document.getElementById("progress");
+ box.innerHTML="";
+
+ for(let i=1;i<=20;i++){
+  const d=document.createElement("div");
+
+  if(state.completed[i])d.classList.add("done");
+  if(state.chapter===i)d.classList.add("active");
+
+  d.textContent=i;
+  box.appendChild(d);
+ }
+}
+
+/* BAŞLANGIÇ */
+
+function landing(){
+ document.getElementById("header").classList.add("hidden");
+ document.getElementById("progress").classList.add("hidden");
+
+ const hasSave=load()&&state.started&&!state.finished;
+
+ document.getElementById("app").innerHTML=`
+ <div class="landing">
+  <div class="cover">
+
+   <div style="color:#d95449;letter-spacing:4px;font-weight:bold">
+    DOSYA CSI-47/K
+   </div>
+
+   <h1>OKUL<br>VAKASI</h1>
+
+   <p>
+    20 bölümlük adli inceleme kaçış oyunu.
+    Gözlem yap, karşılaştır, sınıflandır ve bağlantıları çöz.
+   </p>
+
+   <div class="startGrid">
+    <input id="teamName" placeholder="Takım adı">
+    <input id="memberNames" placeholder="Öğrenciler: Ada, Efe, Deniz">
+   </div>
+
+   <button class="btn primary" onclick="newGame()">YENİ VAKA</button>
+
+   ${hasSave
+    ?`<button class="btn" onclick="continueGame()">KAYITLI OYUNA DEVAM</button>`
+    :""
+   }
+
+  </div>
+ </div>`;
+}
+
+function newGame(){
+ const team=document.getElementById("teamName").value.trim();
+
+ if(!team){
+  alert("Takım adı girin.");
+  return;
+ }
+
+ const members=document.getElementById("memberNames").value
+  .split(",").map(x=>x.trim()).filter(Boolean);
+
+ state=initialState();
+ state.started=true;
+ state.team=team;
+ state.members=members;
+
+ save();
+ launch();
+}
+
+function continueGame(){
+ load();
+ launch();
+}
+
+function launch(){
+ document.getElementById("header").classList.remove("hidden");
+ document.getElementById("progress").classList.remove("hidden");
+
+ startTimer();
+ renderGame();
+}
+
+/* ARAYÜZ */
+
+function chapterListHTML(){
+ return chapters.map(ch=>`
+  <button
+   class="${
+    state.chapter===ch.n
+    ?"current"
+    :state.completed[ch.n]
+    ?"done"
+    :""
+   }"
+   ${ch.n<=state.unlocked?`onclick="goChapter(${ch.n})"`:"disabled"}>
+   ${String(ch.n).padStart(2,"0")} · ${ch.title}
+  </button>
+ `).join("");
+}
+
+function evidenceHTML(active){
+ return EVIDENCE.map(([id,name])=>`
+  <div class="evidence ${active===id?"active":""}">
+   <strong>${id}</strong>
+   ${name}
+  </div>
+ `).join("");
+}
+
+function inventoryHTML(){
+ const owned=EVIDENCE.filter(([id])=>state.inventory.includes(id));
+
+ if(!owned.length){
+  return `<span class="muted">Henüz delil eklenmedi.</span>`;
+ }
+
+ return owned.map(([id,name])=>`
+  <span class="inv">${id} · ${name}</span>
+ `).join("");
+}
+
+function clueCodesHTML(){
+ let html="";
+
+ if(state.clues.timeCode){
+  html+=`<div class="clueCode">⏱ Zaman: <strong>${state.clues.timeCode}</strong></div>`;
+ }
+
+ if(state.clues.keyCode){
+  html+=`<div class="clueCode">🔑 Anahtar: <strong>${state.clues.keyCode}</strong></div>`;
+ }
+
+ if(state.clues.classificationCode){
+  html+=`<div class="clueCode">🗂 Delil Kodu: <strong>${state.clues.classificationCode}</strong></div>`;
+ }
+
+ if(state.clues.archiveCode){
+  html+=`<div class="clueCode">🗄 Arşiv: <strong>${state.clues.archiveCode}</strong></div>`;
+ }
+
+ if(state.clues.symbolCode){
+  html+=`<div class="clueCode">△ Sembol: <strong>${state.clues.symbolCode}</strong></div>`;
+ }
+
+ return html;
+}
+
+function goChapter(n){
+ if(n>state.unlocked)return;
+
+ state.chapter=n;
+ save();
+ renderGame();
+}
+
+function renderGame(){
+ updateHeader();
+
+ if(state.finished){
+  renderWin();
+  return;
+ }
+
+ const ch=chapters[state.chapter-1];
+
+ document.getElementById("app").innerHTML=`
+ <div class="layout">
+
+  <aside class="panel side">
+
+   <h3 style="color:var(--yellow)">VAKA DOSYASI</h3>
+
+   <div class="chapterList">
+    ${chapterListHTML()}
+   </div>
+
+   <hr>
+
+   <h3>KANITLAR</h3>
+
+   <div class="evidenceList">
+    ${evidenceHTML(ch.evidence)}
+   </div>
+
+  </aside>
+
+  <main class="panel main">
+
+   <div class="chapterHeader">
+
+    <div>
+     <div class="chapterNum">BÖLÜM ${ch.n} / 20</div>
+     <h2>${ch.title.toLocaleUpperCase("tr-TR")}</h2>
+    </div>
+
+    <span class="muted">CSI-47/K</span>
+
+   </div>
+
+   <div class="scene">
+
+    <img src="${ch.image}" alt="${ch.title}"
+     onerror="this.style.display='none'">
+
+    <div class="sceneTools">
+     <button onclick="viewImage('${ch.image}','${ch.title}')">
+      🔍 Tam Ekran İncele
+     </button>
+    </div>
+
+    <div class="sceneLabel">
+     <strong>${ch.title}</strong><br>
+     <span class="muted">Gerçekler her zaman iz bırakır.</span>
+    </div>
+
+   </div>
+
+   <p>${ch.story}</p>
+
+   ${renderPuzzle(ch)}
+
+   <div id="feedback" class="feedback"></div>
+
+  </main>
+
+  <aside class="right">
+
+   <div class="taskBox">
+    <h3>İNCELEME AŞAMASI</h3>
+    <p>① Görseli gözlemle</p>
+    <p>② Bulguları karşılaştır</p>
+    <p>③ Çıkarım yap</p>
+    <p>④ Sonucu doğrula</p>
+   </div>
+
+   <div class="taskBox">
+    <h3>ARAÇLAR</h3>
+    <button class="btn" onclick="useHint()">💡 İpucu</button>
+   </div>
+
+   <div class="taskBox">
+    <h3>KANIT ÇANTASI</h3>
+    <div class="inventory">${inventoryHTML()}</div>
+    ${clueCodesHTML()}
+   </div>
+
+  </aside>
+
+ </div>`;
+
+ initSpecial(ch);
+}
+
+/* PUZZLE */
+
+function renderPuzzle(ch){
+
+ if(!ch.special){
+  return `
+  <div class="answerBox">
+
+   <h3>${ch.question}</h3>
+
+   <div class="answerLine">
+    <input id="normalAnswer" placeholder="Çözümünüzü girin">
+    <button class="btn primary" onclick="checkNormal()">DOĞRULA</button>
+   </div>
+
+  </div>`;
+ }
+
+ if(ch.special==="classify")return classifyHTML();
+ if(ch.special==="maze")return mazeHTML();
+ if(ch.special==="symbol")return symbolHTML();
+ if(ch.special==="coord")return coordHTML();
+ if(ch.special==="terminal")return terminalHTML();
+ if(ch.special==="people")return peopleHTML();
+ if(ch.special==="acrostic")return acrosticHTML();
+ if(ch.special==="morse")return morseHTML();
+ if(ch.special==="board")return boardHTML();
+ if(ch.special==="vault")return vaultHTML();
+}
+
+function checkNormal(){
+ const ch=chapters[state.chapter-1];
+ const a=norm(document.getElementById("normalAnswer").value);
+
+ if(!ch.answers.some(x=>norm(x)===a)){
+  wrong("Çözüm doğrulanamadı.");
+  return;
+ }
+
+ if(ch.n===2){
+  state.clues.timeCode="2317";
+ }
+
+ if(ch.n===10){
+  completeChapter10();
+  return;
+ }
+
+ completeChapter(ch.n,"Analiz doğrulandı.");
+}
+
+/* 10 CCTV */
+
+function completeChapter10(){
+
+ if(!state.completed[10]){
+  state.completed[10]=true;
+  state.score+=100;
+
+  addEvidence("E09");
+  addEvidence("E10");
+
+  state.clues.keyCode="K17";
+  state.unlocked=Math.max(state.unlocked,11);
+
+  save();
+ }
+
+ openModal(`
+ <h2 style="color:var(--yellow)">YENİ FİZİKSEL DELİL</h2>
+
+ <div class="foundEvidence">
+
+  <img src="assets/delil10_metal_anahtar.jpg" alt="E10 Metal Anahtar">
+
+  <div>
+
+   <h2>E10 — METAL ANAHTAR</h2>
+
+   <p>
+    KAMERA 02 görüntüsündeki bırakma noktası kontrol edildi.
+    Koridorda metal bir anahtar bulundu.
+   </p>
+
+   <div class="answerBox">
+    <strong>Yer:</strong> Arşiv Koridoru<br><br>
+    <strong>Zaman:</strong> 23:17<br><br>
+    <strong>Etiket:</strong>
+    <span style="color:var(--yellow);font-size:27px">K17</span>
+   </div>
+
+   <button class="btn primary" onclick="continueAfterKey()">
+    KANIT ÇANTASINA EKLE
+   </button>
+
+  </div>
+
+ </div>`);
+}
+
+function continueAfterKey(){
+ closeModal();
+ state.chapter=11;
+ save();
+ renderGame();
+}
+
+/* =========================================================
+   11 DELİL SINIFLANDIRMA
+========================================================= */
+
+const CLASS_TYPES=[
+ "ZAMAN KAYDI",
+ "FİZİKSEL KANIT",
+ "TAMAMLAYICI KANIT",
+ "DİJİTAL KANIT",
+ "KİMYASAL KANIT"
+];
+
+const CLASSIFY_ITEMS=[
+ {id:"E01",name:"Duran Saat",correct:"ZAMAN KAYDI"},
+ {id:"E02",name:"Kahve Bardağı",correct:"FİZİKSEL KANIT"},
+ {id:"E04",name:"Şifreli Not",correct:"FİZİKSEL KANIT"},
+ {id:"E05",name:"Ayakkabı İzi",correct:"FİZİKSEL KANIT"},
+ {id:"E03",name:"Eldiven Lifi",correct:"FİZİKSEL KANIT"},
+ {id:"E06",name:"Erişim Kartı",correct:"TAMAMLAYICI KANIT"},
+ {id:"E07",name:"USB Bellek",correct:"DİJİTAL KANIT"},
+ {id:"E09",name:"Kamera Görüntüsü",correct:"DİJİTAL KANIT"},
+ {id:"E08",name:"Kimyasal Reaktif",correct:"KİMYASAL KANIT"}
+];
+
+function classifyHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>DELİLLERİ SINIFLANDIR</h3>
+
+  <p>
+   Her delili en uygun kanıt türüyle eşleştir.
+   <strong>9 eşleştirmeden en az 7'si doğru olmalıdır.</strong>
+  </p>
+
+  <div class="classifyGrid">
+
+   ${CLASSIFY_ITEMS.map((item,i)=>`
+    <div class="classifyRow">
+
+     <div>
+      <strong>${item.id}</strong> · ${item.name}
+     </div>
+
+     <select id="class_${i}">
+      <option value="">Kanıt türünü seç...</option>
+
+      ${CLASS_TYPES.map(type=>`
+       <option value="${type}">${type}</option>
+      `).join("")}
+
+     </select>
+
+    </div>
+   `).join("")}
+
+  </div>
+
+  <div id="classifyResult"></div>
+
+  <button class="btn primary" onclick="checkClassification()">
+   SINIFLANDIRMAYI DOĞRULA
+  </button>
+
+ </div>`;
+}
+
+function checkClassification(){
+
+ let correct=0;
+
+ CLASSIFY_ITEMS.forEach((item,i)=>{
+  const value=document.getElementById("class_"+i).value;
+
+  if(value===item.correct){
+   correct++;
+  }
+ });
+
+ const result=document.getElementById("classifyResult");
+
+ result.innerHTML=`
+  <div class="classifyScore">
+   Doğru eşleştirme: <strong>${correct} / 9</strong>
+  </div>
+ `;
+
+ if(correct<7){
+  wrong("En az 7 doğru eşleştirme gerekiyor.");
+  return;
+ }
+
+ if(!state.completed[11]){
+  state.completed[11]=true;
+  state.score+=100;
+  state.unlocked=Math.max(state.unlocked,12);
+ }
+
+ /* Finalde kullanılmaya devam eden sistem kodu */
+ state.clues.classificationCode="2759";
+
+ save();
+
+ openModal(`
+  <h2 style="color:var(--green)">SINIFLANDIRMA BAŞARILI</h2>
+
+  <p>
+   ${correct}/9 doğru eşleştirme yapıldı.
+   Delil sınıflandırması kabul edildi.
+  </p>
+
+  <div class="answerBox">
+   Sistem Doğrulama Kodu:
+   <strong style="color:var(--yellow);font-size:28px">2759</strong>
+  </div>
+
+  <button class="btn primary" onclick="
+   closeModal();
+   state.chapter=12;
+   save();
+   renderGame();
+  ">
+   DEVAM ET
+  </button>
+ `);
+}
+
+/* =========================================================
+   12 ARŞİV
+========================================================= */
+
+const mazeOpen=new Set([
+ "5,2","4,2","3,2","2,2","2,1","2,0",
+ "1,0","0,0","3,3","3,4","2,4","1,4","1,3"
+]);
+
+let mazePos=[5,2];
+
+function mazeHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>ARŞİV LABİRENTİ</h3>
+
+  <div id="maze" class="maze"></div>
+
+  <div class="mazeControls">
+   <div></div>
+   <button class="btn" onclick="mazeMove(-1,0)">▲</button>
+   <div></div>
+
+   <button class="btn" onclick="mazeMove(0,-1)">◀</button>
+   <button class="btn" onclick="mazeMove(1,0)">▼</button>
+   <button class="btn" onclick="mazeMove(0,1)">▶</button>
+  </div>
+
+ </div>`;
+}
+
+function drawMaze(){
+ const b=document.getElementById("maze");
+ if(!b)return;
+
+ b.innerHTML="";
+
+ for(let r=0;r<6;r++){
+  for(let c=0;c<5;c++){
+
+   const key=`${r},${c}`;
+   const d=document.createElement("div");
+
+   d.className="cell";
+
+   if(mazeOpen.has(key))d.classList.add("path");
+
+   if(mazePos[0]===r&&mazePos[1]===c){
+    d.classList.add("player");
+    d.textContent="●";
+   }
+   else if(key==="1,3"){
+    d.classList.add("goal");
+    d.textContent="HEDEF";
+   }
+
+   b.appendChild(d);
+  }
+ }
+}
+
+function mazeMove(dr,dc){
+ const next=[mazePos[0]+dr,mazePos[1]+dc];
+ const key=next.join(",");
+
+ if(!mazeOpen.has(key)){
+  wrong("Bu yönde geçilebilir koridor yok.");
+  return;
+ }
+
+ mazePos=next;
+ drawMaze();
+
+ if(key==="1,3"){
+  archiveFound();
+ }
+}
+
+function archiveFound(){
+
+ if(!state.completed[12]){
+  state.completed[12]=true;
+  state.score+=100;
+  state.unlocked=Math.max(state.unlocked,13);
+ }
+
+ state.clues.archiveCode="C-127";
+
+ save();
+
+ openModal(`
+  <h2 style="color:var(--green)">ARŞİV DOSYASI BULUNDU</h2>
+
+  <p>
+   Hedef raf başarıyla bulundu.
+  </p>
+
+  <div class="answerBox">
+   Dosya / Raf Kodu:
+   <strong style="color:var(--yellow);font-size:28px">
+    C-127
+   </strong>
+  </div>
+
+  <p>
+   Bu kodu not edin. Personel kayıtlarında yeniden kullanılacak.
+  </p>
+
+  <button class="btn primary" onclick="
+   closeModal();
+   state.chapter=13;
+   save();
+   renderGame();
+  ">
+   C-127'Yİ KAYDET VE DEVAM ET
+  </button>
+ `);
+}
+
+/* 13 SEMBOL */
+
+let symbolCode="";
+
+function symbolHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>SEMBOL ANALİZİ</h3>
+
+  <div class="display">
+   ▲ + ▲ = 10<br>
+   ● + ▲ = 9<br>
+   ■ + ● = 6
+  </div>
+
+  <p>Kod sırası: <strong>■ ▲ ●</strong></p>
+
+  <div class="keypad">
+   ${[1,2,3,4,5,6,7,8,9].map(n=>`
+    <button onclick="symbolPress('${n}')">${n}</button>
+   `).join("")}
+
+   <button onclick="symbolCode='';drawSymbol()">C</button>
+   <button onclick="symbolPress('0')">0</button>
+   <button onclick="checkSymbol()">✓</button>
+  </div>
+
+  <div id="symbolDisplay" class="display">_ _ _</div>
+
+ </div>`;
+}
+
+function symbolPress(n){
+ if(symbolCode.length<3){
+  symbolCode+=n;
+  drawSymbol();
+ }
+}
+
+function drawSymbol(){
+ const d=document.getElementById("symbolDisplay");
+
+ if(d){
+  d.textContent=symbolCode.padEnd(3,"_").split("").join(" ");
+ }
+}
+
+function checkSymbol(){
+ if(symbolCode!=="254"){
+  wrong("Sembol kodu doğrulanmadı.");
+  return;
+ }
+
+ state.clues.symbolCode="254";
+ completeChapter(13,"Sembol kodu doğrulandı.");
+}
+
+/* 14 KOORDİNAT */
+
+const coordGrid=[
+ ["","A","B","C","D","E"],
+ ["1","R","S","M","L","I"],
+ ["2","A","K","E","N","O"],
+ ["3","P","R","T","İ","Z"],
+ ["4","D","E","L","A","C"],
+ ["5","N","G","Ö","U","V"]
+];
+
+const coordNeed=["B2","D4","A5","E1","C3"];
+let coordLetters=[];
+
+function coordHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>KOORDİNAT ANALİZİ</h3>
+
+  <table class="coord">
+   ${coordGrid.map((row,r)=>`
+    <tr>
+     ${row.map((x,c)=>{
+
+      if(r===0||c===0)return `<th>${x}</th>`;
+
+      const code=String.fromCharCode(64+c)+r;
+
+      return `
+       <td onclick="coordPick('${code}','${x}',this)">
+        ${x}
+       </td>
+      `;
+     }).join("")}
+    </tr>
+   `).join("")}
+  </table>
+
+  <p>B2 → D4 → A5 → E1 → C3</p>
+
+  <div id="coordOutput" class="display">_ _ _ _ _</div>
+
+ </div>`;
+}
+
+function coordPick(code,letter,el){
+ const expected=coordNeed[coordLetters.length];
+
+ if(code!==expected){
+  wrong("Koordinatları verilen sırada seç.");
+  return;
+ }
+
+ coordLetters.push(letter);
+ el.classList.add("selected");
+
+ document.getElementById("coordOutput").textContent=
+  coordLetters.join(" ");
+
+ if(coordLetters.length===5&&coordLetters.join("")==="KANIT"){
+  completeChapter(14,"Koordinat mesajı çözüldü.");
+ }
+}
+
+/* 15 TERMİNAL */
+
+const TR_ALPHABET=[
+ "A","B","C","Ç","D","E","F","G","Ğ","H","I","İ","J",
+ "K","L","M","N","O","Ö","P","R","S","Ş","T","U","Ü","V","Y","Z"
+];
+
+function caesarTR(text,shift){
+ return [...text].map(ch=>{
+  const i=TR_ALPHABET.indexOf(ch);
+
+  if(i<0)return ch;
+
+  return TR_ALPHABET[
+   (i+shift+TR_ALPHABET.length)%TR_ALPHABET.length
+  ];
+ }).join("");
+}
+
+function terminalHTML(){
+ const cipher=caesarTR("ŞÜPHELİ",5);
+
+ return `
+ <div class="answerBox">
+
+  <h3>ŞİFRELİ TERMİNAL</h3>
+
+  <p>Şifrelenmiş metin:</p>
+
+  <div class="display">${cipher}</div>
+
+  <p class="muted">
+   Türk alfabesi kullanılmıştır.
+   Kaydırma miktarı önceki bir koddan çıkarılmalıdır.
+  </p>
+
+  <div class="answerLine">
+   <input id="terminalAnswer" placeholder="Çözülmüş kelime">
+   <button class="btn primary" onclick="checkTerminal()">ENTER</button>
+  </div>
+
+ </div>`;
+}
+
+function checkTerminal(){
+ const a=norm(document.getElementById("terminalAnswer").value);
+
+ if(a==="ŞÜPHELİ"||a==="SUPHELI"){
+  completeChapter(15,"Terminal mesajı çözüldü.");
+ }else{
+  wrong("Şifre çözümü doğrulanmadı.");
+ }
+}
+
+/* =========================================================
+   16 PERSONEL — C-127 BAĞLANTILI
+========================================================= */
+
+function peopleHTML(){
+
+ const people=[
+  ["Aylin","Yeşil","Laboratuvar","23:17","B-204"],
+  ["Bora","Mavi","Arşiv","23:10","C-118"],
+  ["Cem","Sarı","Kamera Odası","23:17","A-310"],
+  ["Deniz","Mavi","Arşiv","23:17","C-127"]
+ ];
+
+ return `
+ <div class="answerBox">
+
+  <h3>PERSONEL ÇAPRAZ ANALİZİ</h3>
+
+  <p>
+   Önceki bölümlerde elde ettiğiniz bilgileri kullanarak
+   kayıtları karşılaştırın.
+  </p>
+
+  ${
+   state.clues.archiveCode
+   ?`<p class="muted">
+      Arşivde bulunan kod kayıtlı:
+      <strong>${state.clues.archiveCode}</strong>
+     </p>`
+   :""
+  }
+
+  <div class="people">
+
+   ${people.map(p=>`
+    <button class="person" onclick="checkPerson('${p[0]}')">
+
+     <strong>${p[0]}</strong><br><br>
+
+     Kart: ${p[1]}<br>
+     Konum: ${p[2]}<br>
+     Saat: ${p[3]}<br>
+     Dosya: ${p[4]}
+
+    </button>
+   `).join("")}
+
+  </div>
+
+ </div>`;
+}
+
+function checkPerson(name){
+ if(name==="Deniz"){
+  completeChapter(16,"Personel kaydı doğrulandı.");
+ }else{
+  wrong("Zaman, konum, kart ve arşiv kodunun dördü de eşleşmiyor.");
+ }
+}
+
+/* 17 GİZLİ MESAJ */
+
+function acrosticHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>GİZLİ MESAJ</h3>
+
+  <p>
+   Kontrol et.<br>
+   İpuçlarını birleştir.<br>
+   Listeyi sırala.<br>
+   İzleri karşılaştır.<br>
+   Terminali aç.
+  </p>
+
+  <div class="answerLine">
+   <input id="acroAnswer" placeholder="Gizlenen kelime">
+   <button class="btn primary" onclick="checkAcro()">ÇÖZ</button>
+  </div>
+
+ </div>`;
+}
+
+function checkAcro(){
+ const a=norm(document.getElementById("acroAnswer").value);
+
+ if(a==="KİLİT"||a==="KILIT"){
+  completeChapter(17,"Gizli mesaj çözüldü.");
+ }else{
+  wrong("Metindeki düzeni tekrar incele.");
+ }
+}
+
+/* 18 MORSE */
+
+function morseHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>ADLİ SES ANALİZİ</h3>
+
+  <p>Sinyali dinle ve Morse karşılığını çöz.</p>
+
+  <button class="btn" onclick="playMorse()">▶ SESİ OYNAT</button>
+  <button class="btn" onclick="showMorseReference()">MORSE REFERANSI</button>
+
+  <br><br>
+
+  <div class="answerLine">
+   <input id="morseAnswer" placeholder="Çözülen mesaj">
+   <button class="btn primary" onclick="checkMorse()">DOĞRULA</button>
+  </div>
+
+ </div>`;
+}
+
+function playTone(ctx,start,duration){
+ const o=ctx.createOscillator();
+ const g=ctx.createGain();
+
+ o.frequency.value=650;
+ g.gain.value=.035;
+
+ o.connect(g);
+ g.connect(ctx.destination);
+
+ o.start(start);
+ o.stop(start+duration);
+}
+
+function playMorse(){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+
+  const symbols=[
+   ".","."," ",
+   "-","-",".","."," ",
+   ".","."
+  ];
+
+  let t=ctx.currentTime+.1;
+
+  symbols.forEach(symbol=>{
+
+   if(symbol===" "){
+    t+=.55;
+    return;
+   }
+
+   const duration=symbol==="."?.13:.39;
+
+   playTone(ctx,t,duration);
+
+   t+=duration+.13;
+  });
+
+ }catch(e){
+  alert("Ses oynatılamadı.");
+ }
+}
+
+function showMorseReference(){
+ openModal(`
+  <h2>Morse Referans Kartı</h2>
+
+  <p>
+   A .- &nbsp;&nbsp; B -... &nbsp;&nbsp; C -.-. &nbsp;&nbsp; D -..<br><br>
+   E . &nbsp;&nbsp; I .. &nbsp;&nbsp; K -.- &nbsp;&nbsp; L .-..<br><br>
+   M -- &nbsp;&nbsp; N -. &nbsp;&nbsp; O --- &nbsp;&nbsp; R .-.<br><br>
+   S ... &nbsp;&nbsp; T - &nbsp;&nbsp; U ..- &nbsp;&nbsp; Y -.--<br><br>
+   Z --..
+  </p>
+
+  <button class="btn primary" onclick="closeModal()">KAPAT</button>
+ `);
+}
+
+function checkMorse(){
+ const a=norm(document.getElementById("morseAnswer").value);
+
+ if(a==="İZİ"||a==="IZI"){
+  completeChapter(18,"Ses mesajı çözüldü.");
+ }else{
+  wrong("Sinyal dizisini yeniden dinle.");
+ }
+}
+
+/* 19 KANIT PANOSU */
+
+function boardHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>KANIT PANOSU</h3>
+
+  <p>
+   Bardak ile kimliklendirme arasında köprü kuran adli bulguyu yaz.
+  </p>
+
+  <div class="answerLine">
+   <input id="boardAnswer" placeholder="Bağlantı bulgusu">
+   <button class="btn primary" onclick="checkBoard()">DOĞRULA</button>
+  </div>
+
+ </div>`;
+}
+
+function checkBoard(){
+ const a=norm(document.getElementById("boardAnswer").value);
+
+ if(a==="PARMAK İZİ"||a==="PARMAK IZI"){
+  completeChapter(19,"Kanıt bağlantısı doğrulandı.");
+ }else{
+  wrong("Bu bulgu bardak ile kimlik bağlantısını açıklamıyor.");
+ }
+}
+
+/* 20 FINAL */
+
+function vaultHTML(){
+ return `
+ <div class="answerBox">
+
+  <h3>FINAL KASA</h3>
+
+  <p>Önceki bölümlerde elde ettiğin dört doğrulama kodunu gir.</p>
+
+  <div class="vaultGrid">
+   <input id="v1" placeholder="SEMBOL KODU">
+   <input id="v2" placeholder="ZAMAN KODU">
+   <input id="v3" placeholder="DELİL KODU">
+   <input id="v4" placeholder="ANAHTAR KODU">
+  </div>
+
+  <br>
+
+  <button class="btn primary" onclick="checkVault()">🔐 KASAYI AÇ</button>
+
+ </div>`;
+}
+
+function checkVault(){
+
+ const values=[
+  norm(document.getElementById("v1").value),
+  norm(document.getElementById("v2").value),
+  norm(document.getElementById("v3").value),
+  norm(document.getElementById("v4").value)
+ ];
+
+ if(
+  values[0]==="254" &&
+  values[1]==="2317" &&
+  values[2]==="2759" &&
+  values[3]==="K17"
+ ){
+  state.completed[20]=true;
+  state.finished=true;
+  state.score+=Math.floor(state.seconds/10);
+
+  save();
+  renderWin();
+
+ }else{
+  wrong("Final kasasındaki kodlardan en az biri yanlış.");
+ }
+}
+
+/* ORTAK */
+
+function initSpecial(ch){
+
+ if(ch.special==="maze"){
+  mazePos=[5,2];
+  drawMaze();
+ }
+
+ if(ch.special==="symbol"){
+  symbolCode="";
+  drawSymbol();
+ }
+
+ if(ch.special==="coord"){
+  coordLetters=[];
+ }
+}
+
+function addEvidence(id){
+ if(!state.inventory.includes(id)){
+  state.inventory.push(id);
+ }
+}
+
+function completeChapter(n,message){
+ const ch=chapters[n-1];
+
+ if(!state.completed[n]){
+  state.completed[n]=true;
+  state.score+=100;
+
+  if(ch.evidence){
+   addEvidence(ch.evidence);
+  }
+
+  state.unlocked=Math.max(state.unlocked,n+1);
+
+  save();
+ }
+
+ const f=document.getElementById("feedback");
+
+ if(f){
+  f.className="feedback good";
+  f.innerHTML="✓ "+message+" <small>+100 puan</small>";
+ }
+
+ if(n<20){
+  setTimeout(()=>{
+   state.chapter=n+1;
+   save();
+   renderGame();
+  },900);
+ }
+}
+
+function wrong(message){
+ state.errors++;
+ state.score=Math.max(0,state.score-25);
+
+ save();
+ updateHeader();
+
+ const f=document.getElementById("feedback");
+
+ if(f){
+  f.className="feedback bad";
+  f.innerHTML="⚠ "+message+" <small>−25 puan</small>";
+ }
+}
+
+/* KADEMELİ İPUCU */
+
+function useHint(){
+ const ch=chapters[state.chapter-1];
+
+ if(state.hints<=0){
+  alert("İpucu hakkı kalmadı.");
+  return;
+ }
+
+ const level=state.hintLevels[ch.n]||0;
+ const hints=ch.hints||["Görseldeki ayrıntıları tekrar incele."];
+ const index=Math.min(level,hints.length-1);
+
+ state.hints--;
+ state.score=Math.max(0,state.score-50);
+ state.hintLevels[ch.n]=level+1;
+
+ save();
+ updateHeader();
+
+ openModal(`
+  <h2>💡 İPUCU ${index+1}</h2>
+  <p>${hints[index]}</p>
+  <p class="muted">−50 puan</p>
+
+  <button class="btn" onclick="closeModal()">KAPAT</button>
+ `);
+}
+
+/* =========================================================
+   ÖĞRETMEN
+========================================================= */
+
+let teacherTab="dashboard";
+let teacherShownSolution=null;
+
+function teacherLogin(){
+ const code=prompt("Öğretmen erişim kodunu girin:");
+
+ if(code===TEACHER_CODE){
+  teacherTab="dashboard";
+  teacherShownSolution=null;
+  teacherPanel();
+ }
+ else if(code!==null){
+  alert("Öğretmen kodu yanlış.");
+ }
+}
+
+function teacherAnswer(ch){
+
+ const answers={
+  1:"DELİL",
+  2:"2317",
+  3:"B",
+  4:"KANIT",
+  5:"KORİDOR",
+  6:"C / NUMUNE C",
+  7:"42C",
+  8:"SES_KAYDI.WAV",
+  9:"B / NUMUNE B",
+  10:"KAMERA 02 → E10 Metal Anahtar → K17",
+  12:"C-127",
+  13:"254",
+  14:"KANIT",
+  15:"ŞÜPHELİ",
+  16:"DENİZ — Mavi / Arşiv / 23:17 / C-127",
+  17:"KİLİT",
+  18:"İZİ",
+  19:"PARMAK İZİ",
+  20:"254 / 2317 / 2759 / K17"
+ };
+
+ if(ch.n===11){
+  return `
+   En az 7 / 9 doğru sınıflandırma.<br><br>
+
+   Saat → Zaman Kaydı<br>
+   Kahve Bardağı → Fiziksel Kanıt<br>
+   Şifreli Not → Fiziksel Kanıt<br>
+   Ayakkabı İzi → Fiziksel Kanıt<br>
+   Eldiven Lifi → Fiziksel Kanıt<br>
+   Erişim Kartı → Tamamlayıcı Kanıt<br>
+   USB Bellek → Dijital Kanıt<br>
+   Kamera Görüntüsü → Dijital Kanıt<br>
+   Kimyasal Reaktif → Kimyasal Kanıt<br><br>
+
+   Başarı sonrası sistem kodu:
+   <strong>2759</strong>
+  `;
+ }
+
+ return answers[ch.n]||"—";
+}
+
+function setTeacherTab(tab){
+ teacherTab=tab;
+ teacherShownSolution=null;
+ teacherPanel();
+}
+
+function teacherTabsHTML(){
+ const tabs=[
+  ["dashboard","📊 Genel Bakış"],
+  ["answers","🔑 Cevap Anahtarı"],
+  ["control","🛠 Bölüm Müdahalesi"],
+  ["guide","📘 Kullanım"]
+ ];
+
+ return `
+ <div class="teacherTabs">
+  ${tabs.map(([id,label])=>`
+   <button class="${teacherTab===id?"active":""}"
+    onclick="setTeacherTab('${id}')">
+    ${label}
+   </button>
+  `).join("")}
+ </div>`;
+}
+
+function teacherPanel(){
+ openModal(`
+  <h2>🎓 ÖĞRETMEN KONTROL PANELİ</h2>
+
+  ${teacherTabsHTML()}
+
+  ${teacherPageHTML()}
+
+  <br>
+
+  <button class="btn" onclick="closeModal()">PANELİ KAPAT</button>
+ `);
+}
+
+function teacherPageHTML(){
+ if(teacherTab==="answers")return teacherAnswersHTML();
+ if(teacherTab==="control")return teacherControlHTML();
+ if(teacherTab==="guide")return teacherGuideHTML();
+
+ return teacherDashboardHTML();
+}
+
+function teacherDashboardHTML(){
+
+ const completed=
+  Object.values(state.completed).filter(Boolean).length;
+
+ const m=Math.floor(state.seconds/60);
+ const s=String(state.seconds%60).padStart(2,"0");
+
+ return `
+ <div class="teacherStats">
+
+  <div class="teacherStat">
+   <span>TAKIM</span><strong>${state.team||"—"}</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>BÖLÜM</span><strong>${state.chapter}/20</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>PUAN</span><strong>${state.score}</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>SÜRE</span><strong>${m}:${s}</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>TAMAMLANAN</span><strong>${completed}/20</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>HATA</span><strong>${state.errors}</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>İPUCU</span><strong>${state.hints}</strong>
+  </div>
+
+  <div class="teacherStat">
+   <span>DELİL</span><strong>${state.inventory.length}/10</strong>
+  </div>
+
+ </div>
+
+ <h3>Kazanılmış Kodlar</h3>
+
+ <div class="teacherCodes">
+
+  <div class="teacherCode">
+   <span>ZAMAN</span>
+   <strong>${state.clues.timeCode||"????"}</strong>
+  </div>
+
+  <div class="teacherCode">
+   <span>DELİL</span>
+   <strong>${state.clues.classificationCode||"????"}</strong>
+  </div>
+
+  <div class="teacherCode">
+   <span>ARŞİV</span>
+   <strong>${state.clues.archiveCode||"?????"}</strong>
+  </div>
+
+  <div class="teacherCode">
+   <span>SEMBOL</span>
+   <strong>${state.clues.symbolCode||"???"}</strong>
+  </div>
+
+  <div class="teacherCode">
+   <span>ANAHTAR</span>
+   <strong>${state.clues.keyCode||"???"}</strong>
+  </div>
+
+ </div>
+
+ <div class="teacherActions">
+
+  <button class="btn" onclick="teacherTogglePause()">
+   ${state.paused?"▶ Süreyi Başlat":"⏸ Süreyi Durdur"}
+  </button>
+
+  <button class="btn" onclick="teacherAddTime(300)">
+   +5 Dakika
+  </button>
+
+  <button class="btn" onclick="teacherAddHint()">
+   +1 İpucu
+  </button>
+
+  <button class="btn danger" onclick="resetGame()">
+   Oyunu Sıfırla
+  </button>
+
+ </div>`;
+}
+
+function teacherAnswersHTML(){
+ return `
+ <h3>20 Bölümlük Cevap Anahtarı</h3>
+
+ <table class="teacherAnswerTable">
+
+  <thead>
+   <tr>
+    <th>Bölüm</th>
+    <th>Öğretmen Çözümü</th>
+   </tr>
+  </thead>
+
+  <tbody>
+   ${chapters.map(ch=>`
+    <tr>
+     <td><strong>${ch.n}. ${ch.title}</strong></td>
+     <td>${teacherAnswer(ch)}</td>
+    </tr>
+   `).join("")}
+  </tbody>
+
+ </table>`;
+}
+
+function teacherControlHTML(){
+ return `
+ <h3>Bölüm Müdahalesi</h3>
+
+ <div class="teacherChapterGrid">
+
+  ${chapters.map(ch=>`
+   <div class="
+    teacherChapterCard
+    ${state.chapter===ch.n?"current":""}
+    ${state.completed[ch.n]?"done":""}
+   ">
+
+    <strong>${ch.n}. ${ch.title}</strong>
+
+    <div class="teacherActions">
+
+     <button class="btn" onclick="teacherGoChapter(${ch.n})">
+      Git
+     </button>
+
+     <button class="btn" onclick="teacherShowSolution(${ch.n})">
+      Çözüm
+     </button>
+
+     <button class="btn" onclick="teacherCompleteChapter(${ch.n})">
+      Tamamla
+     </button>
+
+    </div>
+
+   </div>
+  `).join("")}
+
+ </div>
+
+ ${
+  teacherShownSolution
+  ?teacherSolutionBox(teacherShownSolution)
+  :""
+ }`;
+}
+
+function teacherShowSolution(n){
+ teacherShownSolution=n;
+ teacherPanel();
+}
+
+function teacherSolutionBox(n){
+ const ch=chapters[n-1];
+
+ return `
+ <div class="teacherSolution">
+  <strong>${n}. ${ch.title}</strong><br><br>
+  ${teacherAnswer(ch)}
+ </div>`;
+}
+
+function teacherGoChapter(n){
+ state.chapter=n;
+ state.unlocked=Math.max(state.unlocked,n);
+
+ save();
+ closeModal();
+ renderGame();
+}
+
+function teacherCompleteChapter(n){
+
+ if(!confirm(`${n}. bölüm tamamlanmış sayılsın mı?`)){
+  return;
+ }
+
+ const ch=chapters[n-1];
+
+ state.completed[n]=true;
+ state.unlocked=Math.max(state.unlocked,Math.min(20,n+1));
+
+ if(ch.evidence)addEvidence(ch.evidence);
+
+ if(n===2){
+  state.clues.timeCode="2317";
+ }
+
+ if(n===10){
+  addEvidence("E09");
+  addEvidence("E10");
+  state.clues.keyCode="K17";
+ }
+
+ if(n===11){
+  state.clues.classificationCode="2759";
+ }
+
+ if(n===12){
+  state.clues.archiveCode="C-127";
+ }
+
+ if(n===13){
+  state.clues.symbolCode="254";
+ }
+
+ if(n===20){
+  state.finished=true;
+ }
+
+ save();
+
+ teacherShownSolution=n;
+ teacherPanel();
+}
+
+function teacherGuideHTML(){
+ return `
+ <div class="teacherGuide">
+
+  <h3>Öğretmen Girişi</h3>
+
+  <p>
+   Sağ üstteki <strong>⚙ Öğretmen</strong> düğmesine basın.
+   Kod: <strong style="color:var(--yellow)">CSI47</strong>
+  </p>
+
+ </div>
+
+ <div class="teacherGuide">
+
+  <h3>Bölüm 5 Kontrolü</h3>
+
+  <p>
+   Öğrenci okul krokisindeki ayakkabı izlerini takip etmelidir.
+   Doğru varış alanı:
+   <strong>KORİDOR</strong>.
+  </p>
+
+ </div>
+
+ <div class="teacherGuide">
+
+  <h3>Bölüm 11 Kontrolü</h3>
+
+  <p>
+   Öğrenci 9 delili sınıflandırır.
+   <strong>En az 7 doğru</strong> cevap yeterlidir.
+  </p>
+
+  <p>
+   Fiziksel: Bardak, Şifreli Not, Ayakkabı İzi, Lif<br>
+   Dijital: USB, Kamera Görüntüsü<br>
+   Kimyasal: Reaktif<br>
+   Zaman: Saat<br>
+   Tamamlayıcı: Erişim Kartı
+  </p>
+
+  <p>
+   Başarı sonrası kod:
+   <strong>2759</strong>
+  </p>
+
+ </div>
+
+ <div class="teacherGuide">
+
+  <h3>Bölüm 12 → Bölüm 16 Bağlantısı</h3>
+
+  <p>
+   Arşivde bulunan
+   <strong>C-127</strong>
+   kodu kaydedilir.
+  </p>
+
+  <p>
+   Bölüm 16'da öğrenci şu dört bilgiyi karşılaştırmalıdır:
+   <strong>Mavi + Arşiv + 23:17 + C-127</strong>.
+  </p>
+
+  <p>
+   Doğru personel:
+   <strong>DENİZ</strong>.
+  </p>
+
+ </div>
+
+ <div class="teacherGuide">
+
+  <h3>Final Kasa</h3>
+
+  <p>
+   Sembol: <strong>254</strong><br>
+   Zaman: <strong>2317</strong><br>
+   Delil Kodu: <strong>2759</strong><br>
+   Anahtar: <strong>K17</strong>
+  </p>
+
+ </div>`;
+}
+
+function teacherTogglePause(){
+ state.paused=!state.paused;
+
+ save();
+ updateHeader();
+ teacherPanel();
+}
+
+function teacherAddTime(seconds){
+ state.seconds+=seconds;
+
+ save();
+ updateHeader();
+ teacherPanel();
+}
+
+function teacherAddHint(){
+ state.hints++;
+
+ save();
+ updateHeader();
+ teacherPanel();
+}
+
+/* RESET */
+
+function resetGame(){
+ if(!confirm("Tüm oyun kaydı silinsin mi?"))return;
+
+ localStorage.removeItem("CSI_OKUL_FINAL_V6");
+ location.reload();
+}
+
+/* FINAL */
+
+function renderWin(){
+ clearInterval(timerHandle);
+
+ document.getElementById("app").innerHTML=`
+ <div class="panel"
+  style="max-width:900px;margin:auto;padding:50px;text-align:center">
+
+  <div style="font-size:75px">🏆</div>
+
+  <h1 style="color:var(--green)">VAKA ÇÖZÜLDÜ</h1>
+
+  <p>
+   <strong>${state.team}</strong>
+   tüm soruşturma aşamalarını tamamladı.
+  </p>
+
+  <div class="answerBox">
+   SEMBOL: <strong>254</strong><br>
+   ZAMAN: <strong>2317</strong><br>
+   DELİL KODU: <strong>2759</strong><br>
+   ANAHTAR: <strong>K17</strong>
+  </div>
+
+  <h2>Final Puanı: ${state.score}</h2>
+
+  <p style="color:var(--yellow)">
+   GERÇEKLER HER ZAMAN İZ BIRAKIR.
+  </p>
+
+  <button class="btn" onclick="window.print()">🖨 Yazdır</button>
+  <button class="btn danger" onclick="resetGame()">Yeni Takım</button>
+
+ </div>`;
+}
+
+landing();
+</script>
+
+</body>
+</html>
